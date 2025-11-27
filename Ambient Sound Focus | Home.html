@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ambient Sound Focus | Home</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">Ambient Focus Lab</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="research.html">Research & Data</a>
+      <a href="sounds.html">Sound Studio</a>
+    </div>
+  </nav>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-tag"><span></span>Hypothesis • Cognitive Focus</div>
+      <h1>Do Natural Ambient Sounds Boost Focus?</h1>
+      <p>
+        Hypothesis: Listening to moderate-volume, natural ambient sounds
+        (like rain and ocean sounds) increases focus and reduces mental
+        fatigue more than lyrical music. This mini-site explores how
+        different soundscapes affect our ability to concentrate, stay calm,
+        and get work done.
+      </p>
+    </section>
+
+    <!-- OVERVIEW -->
+    <section class="card">
+      <span class="badge">01 · Why sound matters</span>
+      <h2>Background</h2>
+      <p>
+        Your brain is constantly filtering sound. When you listen to
+        <span class="highlight">lyrical music</span>, the words compete with
+        the language centers you need for reading, writing, or studying.
+        <span class="highlight">Natural ambient sounds</span> like rain,
+        waves, or forest noise are mostly non-verbal, repetitive, and
+        predictable — which means they can mask distracting noises without
+        stealing your attention.
+      </p>
+
+      <h3>Core claims of the hypothesis</h3>
+      <ul>
+        <li>Moderate volume (~50–70 dB) works better than very loud sound.</li>
+        <li>Natural sounds keep you calm and reduce mental fatigue.</li>
+        <li>Lyrical tracks are more likely to hurt reading-heavy tasks.</li>
+      </ul>
+    </section>
+
+    <!-- DATA VIZ #1 -->
+    <section class="card">
+      <span class="badge">02 · Data snapshot</span>
+      <h2>Accuracy Under Different Sound Conditions</h2>
+      <p>
+        Imagine a study where students complete a 20-minute concentration
+        test (reading + math problems) under three sound conditions:
+        <strong>natural ambient sounds</strong>, <strong>silence</strong>,
+        and <strong>lyrical music</strong>.
+      </p>
+
+      <div class="graph-container">
+        <div class="graph-title">Average Task Accuracy</div>
+        <div class="graph-sub">(Higher bar = better performance)</div>
+        <canvas id="accuracyChart"></canvas>
+        <div class="data-note">
+          Example pattern based on research-inspired data:<br />
+          Natural sounds: 88% · Silence: 83% · Lyrical music: 76%
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Page 1 of 3 · Home · Explore more on the Research & Sound Studio pages.
+  </footer>
+
+  <script>
+    // Bar chart: Task accuracy
+    const ctxAcc = document.getElementById("accuracyChart").getContext("2d");
+
+    new Chart(ctxAcc, {
+      type: "bar",
+      data: {
+        labels: ["Natural Ambient", "Silence", "Lyrical Music"],
+        datasets: [
+          {
+            label: "Accuracy (%)",
+            data: [88, 83, 76],
+            borderWidth: 1.8
+          }
+        ]
+      },
+      options: {
+        plugins: {
+          legend: {
+            labels: { color: "#e5e7eb", font: { size: 11 } }
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            max: 100,
+            ticks: { color: "#9ca3af", stepSize: 10 },
+            grid: { color: "rgba(75, 85, 99, 0.4)" }
+          },
+          x: {
+            ticks: { color: "#9ca3af" },
+            grid: { display: false }
+          }
+        }
+      }
+    });
+  </script>
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+</body>
+</html>
